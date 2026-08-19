@@ -19,7 +19,7 @@ func (m *Memory) sensorIDs() []string {
 	for id := range m.sensors {
 		ids = append(ids, id)
 	}
-	return ids
+	return SortIDs(ids)
 }
 
 func NewMemory() *Memory {

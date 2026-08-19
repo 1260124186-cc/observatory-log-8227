@@ -2,11 +2,13 @@ package store
 
 import (
 	"example.com/observatory-log/internal/domain"
+	"sort"
 	"time"
 )
 
 func SortIDs(ids []string) []string {
 	result := append([]string(nil), ids...)
+	sort.Strings(result)
 	return result
 }
 

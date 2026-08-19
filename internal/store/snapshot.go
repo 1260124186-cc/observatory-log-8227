@@ -16,7 +16,8 @@ func (m *Memory) Export() Snapshot {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
 	snapshot := Snapshot{}
-	for _, sensor := range m.sensors {
+	for _, id := range m.sensorIDs() {
+		sensor := m.sensors[id]
 		snapshot.Sensors = append(snapshot.Sensors, sensor)
 		snapshot.Readings = append(snapshot.Readings, m.readings[sensor.ID]...)
 		snapshot.Calibrations = append(snapshot.Calibrations, m.calibrations[sensor.ID]...)
