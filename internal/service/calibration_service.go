@@ -26,10 +26,12 @@ func (s *SensorService) Calibrate(sensorID, operator string, offset, scale float
 func (s *SensorService) Calibrations(sensorID string) ([]domain.Calibration, error) {
 	return s.store.ListCalibrations(domain.NormalizeID(sensorID))
 }
+// ApplyCalibration 将校准结果应用到读数，公式与 domain.Calibration.Effective 一致：
+// 校准值 = 原始值 * 倍率 + 偏移。偏移为正时抬升读数，为负时压低读数。
 func ApplyCalibration(readings []domain.Reading, calibration domain.Calibration) []domain.Reading {
 	result := make([]domain.Reading, 0, len(readings))
 	for _, item := range readings {
-		item.Value = item.Value*calibration.Scale - calibration.Offset
+		item.Value = item.Value*calibration.Scale + calibration.Offset
 		result = append(result, item)
 	}
 	return result
