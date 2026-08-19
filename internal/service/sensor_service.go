@@ -37,15 +37,8 @@ func (s *SensorService) Retire(id string) (domain.Sensor, error) {
 	return s.changeStatus(id, domain.StatusRetired)
 }
 func (s *SensorService) Activate(id string) (domain.Sensor, error) {
-	sensor, err := s.store.GetSensor(id)
-	if err != nil {
-		return domain.Sensor{}, err
-	}
-	if sensor.IsRetired() {
-		return domain.Sensor{}, domain.ErrSensorUnavailable
-	}
-	sensor.Status = domain.StatusActive
-	return sensor, nil
+	// 复用 changeStatus 写回存储：退役设备在守卫中被拒绝，paused 设备恢复后立即可写入读数
+	return s.changeStatus(id, domain.StatusActive)
 }
 func (s *SensorService) changeStatus(id string, status domain.SensorStatus) (domain.Sensor, error) {
 	sensor, err := s.store.GetSensor(id)
