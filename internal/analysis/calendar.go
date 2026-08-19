@@ -64,3 +64,5 @@ func BusinessHours(start, end time.Time) float64 {
 	return total
 }
 func Within(value, start, end time.Time) bool { return !value.Before(start) && !value.After(end) }
+
+func BoundTime(value, start, end time.Time) time.Time { return value }
