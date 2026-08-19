@@ -1,6 +1,7 @@
 package analysis
 
 import (
+	"example.com/observatory-log/internal/domain"
 	"fmt"
 	"time"
 )
@@ -29,6 +30,10 @@ func (r Report) IsActionable() bool {
 func (r Report) Age(now time.Time) time.Duration { return now.Sub(r.GeneratedAt) }
 func (r Report) Short() string                   { return r.Narrative }
 func (r Report) Score() float64                  { return Score(r.Stats.Count, 0, 0, r.Stats.Max-r.Stats.Min) }
+func CalibratedReport(report Report, calibration domain.Calibration) Report {
+	report.Stats.Mean = calibration.Effective(report.Stats.Mean)
+	return report
+}
 func MergeReports(first, second Report) Report {
 	values := []float64{first.Stats.Mean, second.Stats.Mean}
 	return Report{Title: first.Title + " + " + second.Title, GeneratedAt: first.GeneratedAt, Stats: Compute(values), Quality: Classify(2, 0, Range(values)), Risk: CombineRisk(first.Risk, second.Risk), Narrative: first.Narrative + " | " + second.Narrative}

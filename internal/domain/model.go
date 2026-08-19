@@ -49,3 +49,5 @@ func (s Sensor) CanRead() bool                        { return s.Status == Statu
 func (s Sensor) IsRetired() bool                      { return s.Status == StatusRetired }
 func (r Reading) Age(now time.Time) time.Duration     { return now.Sub(r.ObservedAt) }
 func (c Calibration) Effective(value float64) float64 { return value*c.Scale + c.Offset }
+
+func (c Calibration) EffectiveUnit(value float64) float64 { return c.Effective(value) }

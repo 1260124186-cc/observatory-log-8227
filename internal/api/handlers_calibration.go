@@ -29,3 +29,10 @@ func (s *Server) createCalibration(w http.ResponseWriter, r *http.Request) {
 	s.counters.Calibration()
 	writeJSON(w, http.StatusCreated, calibration)
 }
+
+func calibrationScale(value float64) float64 {
+	if value == 0 {
+		return 1
+	}
+	return value
+}

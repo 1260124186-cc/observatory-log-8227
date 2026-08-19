@@ -29,10 +29,14 @@ func (s *SensorService) Calibrations(sensorID string) ([]domain.Calibration, err
 func ApplyCalibration(readings []domain.Reading, calibration domain.Calibration) []domain.Reading {
 	result := make([]domain.Reading, 0, len(readings))
 	for _, item := range readings {
-		item.Value = item.Value*calibration.Scale - calibration.Offset
+		item.Value = calibration.Effective(item.Value)
 		result = append(result, item)
 	}
 	return result
+}
+
+func ApplyOffset(value float64, calibration domain.Calibration) float64 {
+	return calibration.Effective(value)
 }
 func LatestCalibration(items []domain.Calibration) (domain.Calibration, bool) {
 	if len(items) == 0 {
