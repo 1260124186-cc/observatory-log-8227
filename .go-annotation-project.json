@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "name": "observatory-log",
+  "summary": "离线科研观测设备登记、读数采集、校准和健康摘要服务",
+  "user_roles": ["观测员", "设备工程师", "研究负责人"],
+  "entities": ["sensor", "reading", "calibration", "health-summary"],
+  "workflows": [
+    {"id":"register-sensor","name":"登记观测设备","actor":"观测员","entry":"POST /sensors","steps":["校验设备编号和测量类型","创建 active 设备并返回标识"],"success":"返回已登记设备","failure":"重复编号或未知类型返回 400","verification":"POST /sensors 后 GET /sensors/{id}/summary"},
+    {"id":"ingest-reading","name":"采集观测读数","actor":"观测员","entry":"POST /readings","steps":["确认设备可写入","校验数值范围并保存读数"],"success":"返回 reading 标识","failure":"暂停设备或越界读数返回 4xx","verification":"POST /readings 后摘要计数增加"},
+    {"id":"record-calibration","name":"记录设备校准","actor":"设备工程师","entry":"POST /calibrations","steps":["校验设备存在和偏移有限","保存校准事件并更新最近校准时间"],"success":"返回校准标识","failure":"设备不存在或偏移非法返回 4xx","verification":"POST /calibrations 后摘要显示校准时间"},
+    {"id":"inspect-health","name":"查看健康摘要","actor":"研究负责人","entry":"GET /sensors/{id}/summary","steps":["按时间窗筛选读数","计算统计量和异常计数"],"success":"返回完整摘要","failure":"未知设备返回 404","verification":"GET 摘要返回 readings、mean、min、max"}
+  ],
+  "module_plan": [
+    {"package":"internal/domain","workflow_ids":["register-sensor","ingest-reading","record-calibration","inspect-health"]},
+    {"package":"internal/store","workflow_ids":["register-sensor","ingest-reading","record-calibration","inspect-health"]},
+    {"package":"internal/service","workflow_ids":["register-sensor","ingest-reading","record-calibration","inspect-health"]},
+    {"package":"internal/api","workflow_ids":["register-sensor","ingest-reading","record-calibration","inspect-health"]}
+  ],
+  "interfaces": [
+    {"name":"sensor HTTP API","workflow_ids":["register-sensor","inspect-health"]},
+    {"name":"reading HTTP API","workflow_ids":["ingest-reading"]},
+    {"name":"calibration HTTP API","workflow_ids":["record-calibration"]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "shape": "backend",
+  "service": {
+    "command": "go run ./cmd/observatory",
+    "startup_timeout_seconds": 20,
+    "health": {"url":"http://127.0.0.1:18080/healthz","method":"GET","status":200,"contains":"ok"},
+    "api": {"url":"http://127.0.0.1:18080/sensors/demo/summary","method":"GET","status":404,"contains":"sensor not found"}
+  },
+  "workflow_checks": [
+    {"workflow_id":"register-sensor","url":"http://127.0.0.1:18080/sensors","method":"POST","status":201,"body":"{\"id\":\"audit-sensor\",\"label\":\"North Ridge\",\"location\":\"north\",\"kind\":\"temperature\"}","contains":"audit-sensor"},
+    {"workflow_id":"ingest-reading","url":"http://127.0.0.1:18080/readings","method":"POST","status":201,"body":"{\"sensor_id\":\"audit-sensor\",\"value\":12.5,\"unit\":\"C\"}","contains":"reading"},
+    {"workflow_id":"record-calibration","url":"http://127.0.0.1:18080/calibrations","method":"POST","status":201,"body":"{\"sensor_id\":\"audit-sensor\",\"offset\":0.2,\"scale\":1.0,\"operator\":\"audit\"}","contains":"calibration"},
+    {"workflow_id":"inspect-health","url":"http://127.0.0.1:18080/sensors/audit-sensor/summary","method":"GET","status":200,"contains":"readings"}
+  ]
+}
