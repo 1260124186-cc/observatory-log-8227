@@ -11,6 +11,9 @@ func (s *SensorService) Calibrate(sensorID, operator string, offset, scale float
 	if err != nil {
 		return domain.Calibration{}, err
 	}
+	if !sensor.CanCalibrate() {
+		return domain.Calibration{}, domain.ErrSensorUnavailable
+	}
 	if strings.TrimSpace(operator) == "" || domain.ValidateCalibration(offset, scale) != nil {
 		return domain.Calibration{}, domain.ErrInvalidCalibration
 	}

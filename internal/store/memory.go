@@ -78,6 +78,9 @@ func (m *Memory) AddCalibration(calibration domain.Calibration) error {
 	if _, ok := m.sensors[calibration.SensorID]; !ok {
 		return domain.ErrSensorNotFound
 	}
+	if m.sensors[calibration.SensorID].IsRetired() {
+		return domain.ErrSensorUnavailable
+	}
 	m.calibrations[calibration.SensorID] = append(m.calibrations[calibration.SensorID], calibration)
 	sensor := m.sensors[calibration.SensorID]
 	sensor.LastCalibration = calibration.AppliedAt

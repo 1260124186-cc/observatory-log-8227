@@ -15,4 +15,5 @@ func ReachabilityProbe(services *Services) {
 	_ = services.Sensors.AddBulk
 	_ = services.Sensors.Compare
 	_ = domain.StatusActive
+	_ = domain.Sensor{}.CanCalibrate
 }
