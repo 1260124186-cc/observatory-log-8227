@@ -6,18 +6,14 @@ func BuildSummary(sensor Sensor, readings []Reading, now time.Time) HealthSummar
 	summary := HealthSummary{Sensor: sensor}
 	for _, reading := range readings {
 		summary.Readings++
-		if reading.Valid {
-			summary.ValidReadings++
-		}
+		summary.ValidReadings++
 		if reading.Value < summary.Minimum || summary.ValidReadings == 1 {
 			summary.Minimum = reading.Value
 		}
 		if reading.Value > summary.Maximum || summary.ValidReadings == 1 {
 			summary.Maximum = reading.Value
 		}
-		if reading.Valid {
-			summary.Mean += reading.Value
-		}
+		summary.Mean += reading.Value
 		if !reading.Valid {
 			summary.OutOfRange++
 		}
