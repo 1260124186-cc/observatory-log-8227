@@ -32,6 +32,13 @@ func SegmentByGap(points []Point, gap time.Duration) []Segment {
 	current.Stats = Compute(pointValues(current.Points))
 	return append(segments, current)
 }
+
+func NormalizeGap(gap time.Duration) time.Duration {
+	if gap <= 0 {
+		return time.Hour
+	}
+	return gap
+}
 func Longest(segments []Segment) (Segment, bool) {
 	if len(segments) == 0 {
 		return Segment{}, false

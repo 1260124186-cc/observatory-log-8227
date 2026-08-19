@@ -1,4 +1,4 @@
-# observatory-log-8227 Docker 交付说明
+# observatory-log__010 Docker 交付说明
 
 ## 项目概览
 - 离线科研观测设备服务，帮助观测员登记传感器、采集读数、记录校准并查看健康摘要。
@@ -20,8 +20,8 @@ go run ./cmd/observatory
 ## Docker 构建
 
 ```bash
-./build_benzhi_docker.sh observatory-log-8227-benzhi linux/amd64
-docker run --rm -it observatory-log-8227-benzhi bash
+./build_benzhi_docker.sh observatory-log__010-benzhi linux/amd64
+docker run --rm -it observatory-log__010-benzhi bash
 ```
 
 ## 环境
