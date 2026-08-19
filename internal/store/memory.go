@@ -97,3 +97,8 @@ func (m *Memory) ListCalibrations(id string) ([]domain.Calibration, error) {
 }
 
 func (m *Memory) ReachabilityProbe() { _ = m.Save; _ = m.Export }
+
+func (m *Memory) Status(id string) (domain.SensorStatus, error) {
+	sensor, err := m.GetSensor(id)
+	return sensor.Status, err
+}

@@ -31,3 +31,7 @@ func ReachabilityProbe(coordinator *Coordinator) {
 	_ = coordinator.CalibrateAndSummarize
 	_ = coordinator.IngestBatch
 }
+
+func (c *Coordinator) Resume(id string) (domain.Sensor, error) {
+	return c.services.Sensors.Activate(id)
+}

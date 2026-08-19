@@ -45,6 +45,18 @@ func (s *SensorService) Activate(id string) (domain.Sensor, error) {
 		return domain.Sensor{}, domain.ErrSensorUnavailable
 	}
 	sensor.Status = domain.StatusActive
+	err = s.store.UpdateSensor(sensor)
+	return sensor, err
+}
+
+func (s *SensorService) EnsureActive(id string) (domain.Sensor, error) {
+	sensor, err := s.Find(id)
+	if err != nil {
+		return domain.Sensor{}, err
+	}
+	if sensor.Status != domain.StatusActive {
+		return s.Activate(id)
+	}
 	return sensor, nil
 }
 func (s *SensorService) changeStatus(id string, status domain.SensorStatus) (domain.Sensor, error) {

@@ -44,3 +44,5 @@ func (s *Server) summary(w http.ResponseWriter, r *http.Request, id string) {
 	summaryMap := map[string]any{"sensor": summary.Sensor, "readings": summary.Readings, "valid_readings": summary.ValidReadings, "mean": summary.Mean, "minimum": summary.Minimum, "maximum": summary.Maximum, "out_of_range": summary.OutOfRange, "last_reading": summary.LastReading, "calibration_age_hours": summary.CalibrationAgeHours, "health": s.services.Sensors.HealthLabel(summary)}
 	writeJSON(w, http.StatusOK, summaryMap)
 }
+
+func sensorStatusLabel(status domain.SensorStatus) string { if status == domain.StatusActive { return "ready" }; if status == domain.StatusPaused { return "paused" }; return "retired" }
