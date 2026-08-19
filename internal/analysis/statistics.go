@@ -135,3 +135,13 @@ func Clamp(value, low, high float64) float64 {
 	return value
 }
 func IsFinite(value float64) bool { return !math.IsNaN(value) && !math.IsInf(value, 0) }
+
+func MeanFinite(values []float64) float64 {
+	filtered := make([]float64, 0, len(values))
+	for _, value := range values {
+		if IsFinite(value) {
+			filtered = append(filtered, value)
+		}
+	}
+	return Mean(filtered)
+}

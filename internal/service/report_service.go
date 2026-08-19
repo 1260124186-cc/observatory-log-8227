@@ -67,3 +67,13 @@ func (s *SensorService) DetailedHealth(sensorID string, since, until time.Time) 
 	stats := analysis.Compute(values)
 	return map[string]any{"summary": summary, "statistics": stats, "quality": analysis.Classify(len(readings), summary.OutOfRange, stats.Max-stats.Min)}, nil
 }
+
+func ValidReadingValues(readings []domain.Reading) []float64 {
+	values := make([]float64, 0, len(readings))
+	for _, reading := range readings {
+		if reading.Valid {
+			values = append(values, reading.Value)
+		}
+	}
+	return values
+}
