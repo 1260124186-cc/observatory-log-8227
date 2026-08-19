@@ -64,6 +64,7 @@ func Interpolate(first, second Point, target time.Time) float64 {
 	if duration == 0 {
 		return first.Value
 	}
+	target = BoundTime(target, first.At, second.At)
 	ratio := float64(target.Sub(first.At)) / float64(duration)
 	return first.Value + (second.Value-first.Value)*ratio
 }

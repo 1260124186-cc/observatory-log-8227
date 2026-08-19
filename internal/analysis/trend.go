@@ -47,6 +47,7 @@ func pointValues(points []Point) []float64 {
 	return values
 }
 func Forecast(trend Trend, at time.Time, origin time.Time) float64 {
+	at = BoundTime(at, origin, at)
 	return trend.Intercept + trend.Slope*at.Sub(origin).Hours()
 }
 func Change(points []Point) float64 {
