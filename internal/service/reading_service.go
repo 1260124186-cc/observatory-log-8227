@@ -47,3 +47,7 @@ func (s *SensorService) ReadingWindow(sensorID string, hours int) ([]domain.Read
 	now := s.clock()
 	return s.Readings(sensorID, now.Add(-time.Duration(hours)*time.Hour), now)
 }
+
+func CopyReadingWindow(items []domain.Reading) []domain.Reading {
+	return append([]domain.Reading(nil), items...)
+}

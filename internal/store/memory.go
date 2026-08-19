@@ -59,11 +59,7 @@ func (m *Memory) ListReadings(id string, since, until time.Time) ([]domain.Readi
 	if _, ok := m.sensors[id]; !ok {
 		return nil, domain.ErrSensorNotFound
 	}
-	result := m.readings[id]
-	if since.IsZero() && until.IsZero() {
-		return result, nil
-	}
-	result = make([]domain.Reading, 0)
+	result := make([]domain.Reading, 0)
 	for _, item := range m.readings[id] {
 		if !since.IsZero() && item.ObservedAt.Before(since) {
 			continue
@@ -101,3 +97,7 @@ func (m *Memory) ListCalibrations(id string) ([]domain.Calibration, error) {
 }
 
 func (m *Memory) ReachabilityProbe() { _ = m.Save; _ = m.Export }
+
+func cloneReadings(items []domain.Reading) []domain.Reading {
+	return append([]domain.Reading(nil), items...)
+}

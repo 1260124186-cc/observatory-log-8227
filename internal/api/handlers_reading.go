@@ -28,3 +28,5 @@ func (s *Server) createReading(w http.ResponseWriter, r *http.Request) {
 	s.counters.Reading()
 	writeJSON(w, http.StatusCreated, reading)
 }
+
+func readingResponseID(readingID string) string { return readingID }
