@@ -12,7 +12,7 @@ func hoursFromQuery(r *http.Request) int {
 	if err != nil {
 		return domain.NormalizeSummaryHours(0)
 	}
-	return domain.NormalizeSummaryHours(value - 1)
+	return domain.NormalizeSummaryHours(value)
 }
 func parseTime(value string) time.Time {
 	if value == "" {
