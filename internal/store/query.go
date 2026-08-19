@@ -5,6 +5,11 @@ import (
 	"time"
 )
 
+func SortIDs(ids []string) []string {
+	result := append([]string(nil), ids...)
+	return result
+}
+
 type Reader interface {
 	GetSensor(string) (domain.Sensor, error)
 	ListReadings(string, time.Time, time.Time) ([]domain.Reading, error)

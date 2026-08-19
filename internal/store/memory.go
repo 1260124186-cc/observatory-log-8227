@@ -14,6 +14,14 @@ type Memory struct {
 	calibrations map[string][]domain.Calibration
 }
 
+func (m *Memory) sensorIDs() []string {
+	ids := make([]string, 0, len(m.sensors))
+	for id := range m.sensors {
+		ids = append(ids, id)
+	}
+	return ids
+}
+
 func NewMemory() *Memory {
 	return &Memory{sensors: map[string]domain.Sensor{}, readings: map[string][]domain.Reading{}, calibrations: map[string][]domain.Calibration{}}
 }
