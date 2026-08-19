@@ -29,3 +29,5 @@ func (s *Server) createCalibration(w http.ResponseWriter, r *http.Request) {
 	s.counters.Calibration()
 	writeJSON(w, http.StatusCreated, calibration)
 }
+
+func calibrationTimestamp(value time.Time) time.Time { return value.UTC() }

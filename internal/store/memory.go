@@ -80,7 +80,9 @@ func (m *Memory) AddCalibration(calibration domain.Calibration) error {
 	}
 	m.calibrations[calibration.SensorID] = append(m.calibrations[calibration.SensorID], calibration)
 	sensor := m.sensors[calibration.SensorID]
-	sensor.LastCalibration = calibration.AppliedAt
+	if calibration.AppliedAt.After(sensor.LastCalibration) {
+		sensor.LastCalibration = calibration.AppliedAt
+	}
 	returnValue := sensor
 	m.sensors[calibration.SensorID] = returnValue
 	return nil

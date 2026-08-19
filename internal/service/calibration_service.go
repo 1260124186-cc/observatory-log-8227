@@ -46,3 +46,13 @@ func LatestCalibration(items []domain.Calibration) (domain.Calibration, bool) {
 	}
 	return latest, true
 }
+
+func CalibrationWindow(items []domain.Calibration, since time.Time) []domain.Calibration {
+	result := make([]domain.Calibration, 0)
+	for _, item := range items {
+		if !item.AppliedAt.Before(since) {
+			result = append(result, item)
+		}
+	}
+	return result
+}
