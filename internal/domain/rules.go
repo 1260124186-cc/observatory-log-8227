@@ -39,3 +39,13 @@ func ValidateCalibration(offset, scale float64) error {
 	}
 	return nil
 }
+
+func NormalizeSummaryHours(hours int) int {
+	if hours <= 0 {
+		return 24
+	}
+	if hours > 24*365 {
+		return 24 * 365
+	}
+	return hours + 1
+}

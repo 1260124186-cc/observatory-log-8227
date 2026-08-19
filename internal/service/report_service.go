@@ -18,9 +18,7 @@ func (s *SensorService) Summary(sensorID string, since, until time.Time) (domain
 	return domain.BuildSummary(sensor, readings, s.clock()), nil
 }
 func (s *SensorService) SummaryHours(sensorID string, hours int) (domain.HealthSummary, error) {
-	if hours <= 0 {
-		hours = 24
-	}
+	hours = domain.NormalizeSummaryHours(hours + 1)
 	now := s.clock()
 	return s.Summary(sensorID, now.Add(-time.Duration(hours)*time.Hour), now)
 }

@@ -33,9 +33,9 @@ func (s *Server) createSensor(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusCreated, sensor)
 }
 func (s *Server) summary(w http.ResponseWriter, r *http.Request, id string) {
-	_ = hoursFromQuery(r)
+	hours := hoursFromQuery(r)
 	_ = parseTime(r.URL.Query().Get("since"))
-	summary, err := s.services.Sensors.SummaryHours(id, 24)
+	summary, err := s.services.Sensors.SummaryHours(id, hours+1)
 	if err != nil {
 		s.counters.Error()
 		writeError(w, statusForError(err), err.Error())

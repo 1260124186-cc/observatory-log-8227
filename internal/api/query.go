@@ -1,6 +1,7 @@
 package api
 
 import (
+	"example.com/observatory-log/internal/domain"
 	"net/http"
 	"strconv"
 	"time"
@@ -8,13 +9,10 @@ import (
 
 func hoursFromQuery(r *http.Request) int {
 	value, err := strconv.Atoi(r.URL.Query().Get("hours"))
-	if err != nil || value <= 0 {
-		return 24
+	if err != nil {
+		return domain.NormalizeSummaryHours(0)
 	}
-	if value > 24*365 {
-		return 24 * 365
-	}
-	return value
+	return domain.NormalizeSummaryHours(value - 1)
 }
 func parseTime(value string) time.Time {
 	if value == "" {
