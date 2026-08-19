@@ -39,3 +39,12 @@ func ValidateCalibration(offset, scale float64) error {
 	}
 	return nil
 }
+
+func ValidateAll(kind SensorKind, values []float64, unit string) error {
+	for _, value := range values {
+		if err := ValidateReading(kind, value, unit); err != nil {
+			return err
+		}
+	}
+	return nil
+}

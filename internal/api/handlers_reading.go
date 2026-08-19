@@ -28,3 +28,10 @@ func (s *Server) createReading(w http.ResponseWriter, r *http.Request) {
 	s.counters.Reading()
 	writeJSON(w, http.StatusCreated, reading)
 }
+
+func bulkStatus(count int) string {
+	if count == 0 {
+		return "empty"
+	}
+	return "accepted"
+}

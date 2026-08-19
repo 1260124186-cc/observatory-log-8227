@@ -30,10 +30,18 @@ func (s *SensorService) Readings(sensorID string, since, until time.Time) ([]dom
 	return s.store.ListReadings(domain.NormalizeID(sensorID), since, until)
 }
 func (s *SensorService) AddBulk(sensorID string, values []float64, unit string) ([]domain.Reading, error) {
+	sensor, err := s.store.GetSensor(domain.NormalizeID(sensorID))
+	if err != nil {
+		return nil, err
+	}
+	if err := ValidateBulk(values, sensor.Kind, unit); err != nil {
+		return nil, err
+	}
 	result := make([]domain.Reading, 0, len(values))
 	for _, value := range values {
 		reading, err := s.AddReading(sensorID, value, unit, s.clock())
 		if err != nil {
+			s.store.RemoveReadings(sensor.ID)
 			return result, err
 		}
 		result = append(result, reading)
@@ -46,4 +54,13 @@ func (s *SensorService) ReadingWindow(sensorID string, hours int) ([]domain.Read
 	}
 	now := s.clock()
 	return s.Readings(sensorID, now.Add(-time.Duration(hours)*time.Hour), now)
+}
+
+func ValidateBulk(values []float64, kind domain.SensorKind, unit string) error {
+	for _, value := range values {
+		if err := domain.ValidateReading(kind, value, unit); err != nil {
+			return err
+		}
+	}
+	return nil
 }

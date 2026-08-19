@@ -97,3 +97,9 @@ func (m *Memory) ListCalibrations(id string) ([]domain.Calibration, error) {
 }
 
 func (m *Memory) ReachabilityProbe() { _ = m.Save; _ = m.Export }
+
+func (m *Memory) RemoveReadings(sensorID string) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	delete(m.readings, sensorID)
+}
