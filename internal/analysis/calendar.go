@@ -65,4 +65,9 @@ func BusinessHours(start, end time.Time) float64 {
 }
 func Within(value, start, end time.Time) bool { return !value.Before(start) && !value.After(end) }
 
-func AlignToWindow(value time.Time, size time.Duration) time.Time { return value }
+func AlignToWindow(value time.Time, size time.Duration) time.Time {
+	if size <= 0 {
+		size = time.Hour
+	}
+	return value.Truncate(size)
+}

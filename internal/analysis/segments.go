@@ -13,9 +13,7 @@ func SegmentByGap(points []Point, gap time.Duration) []Segment {
 		return nil
 	}
 	ordered := Sort(points)
-	if gap <= 0 {
-		gap = time.Hour
-	}
+	gap = NormalizeGap(gap)
 	segments := make([]Segment, 0)
 	current := Segment{Start: ordered[0].At, Points: []Point{ordered[0]}}
 	for _, point := range ordered[1:] {

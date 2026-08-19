@@ -69,10 +69,10 @@ func Fill(points []Point, start, end time.Time, size time.Duration, value float6
 	}
 	known := map[time.Time]float64{}
 	for _, point := range points {
-		known[point.At.Truncate(size)] = point.Value
+		known[AlignToWindow(point.At, size)] = point.Value
 	}
 	result := make([]Point, 0)
-	for cursor := start; !cursor.After(end); cursor = cursor.Add(size) {
+	for cursor := AlignToWindow(start, size); !cursor.After(end); cursor = cursor.Add(size) {
 		item := Point{At: cursor, Value: value}
 		if existing, ok := known[cursor]; ok {
 			item.Value = existing

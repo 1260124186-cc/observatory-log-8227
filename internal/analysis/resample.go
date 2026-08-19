@@ -22,7 +22,7 @@ func AverageBuckets(points []Point, size time.Duration) []Point {
 		for index, item := range items {
 			values[index] = item.Value
 		}
-		result = append(result, Point{At: key, Value: Mean(values)})
+		result = append(result, Point{At: AlignToWindow(key, size), Value: Mean(values)})
 	}
 	return result
 }
