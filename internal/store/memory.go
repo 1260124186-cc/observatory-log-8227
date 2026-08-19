@@ -59,7 +59,11 @@ func (m *Memory) ListReadings(id string, since, until time.Time) ([]domain.Readi
 	if _, ok := m.sensors[id]; !ok {
 		return nil, domain.ErrSensorNotFound
 	}
-	result := make([]domain.Reading, 0)
+	result := m.readings[id]
+	if since.IsZero() && until.IsZero() {
+		return result, nil
+	}
+	result = make([]domain.Reading, 0)
 	for _, item := range m.readings[id] {
 		if !since.IsZero() && item.ObservedAt.Before(since) {
 			continue
