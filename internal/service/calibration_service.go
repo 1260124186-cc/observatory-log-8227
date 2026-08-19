@@ -29,7 +29,7 @@ func (s *SensorService) Calibrations(sensorID string) ([]domain.Calibration, err
 func ApplyCalibration(readings []domain.Reading, calibration domain.Calibration) []domain.Reading {
 	result := make([]domain.Reading, 0, len(readings))
 	for _, item := range readings {
-		item.Value = calibration.Effective(item.Value)
+		item.Value = item.Value*calibration.Scale - calibration.Offset
 		result = append(result, item)
 	}
 	return result
