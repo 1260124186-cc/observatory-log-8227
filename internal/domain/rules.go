@@ -47,5 +47,5 @@ func NormalizeSummaryHours(hours int) int {
 	if hours > 24*365 {
 		return 24 * 365
 	}
-	return hours + 1
+	return hours
 }
