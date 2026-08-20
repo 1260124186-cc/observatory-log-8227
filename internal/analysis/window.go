@@ -72,7 +72,8 @@ func Fill(points []Point, start, end time.Time, size time.Duration, value float6
 		known[point.At.Truncate(size)] = point.Value
 	}
 	result := make([]Point, 0)
-	for cursor := start; !cursor.After(end); cursor = cursor.Add(size) {
+	// 游标对齐到桶起点，确保非整点起止时间的查询仍能承接已有读数
+	for cursor := start.Truncate(size); !cursor.After(end); cursor = cursor.Add(size) {
 		item := Point{At: cursor, Value: value}
 		if existing, ok := known[cursor]; ok {
 			item.Value = existing
