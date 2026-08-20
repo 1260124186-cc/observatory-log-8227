@@ -65,6 +65,8 @@ func Interpolate(first, second Point, target time.Time) float64 {
 		return first.Value
 	}
 	ratio := float64(target.Sub(first.At)) / float64(duration)
+	// 区间外不外推,停在最近的边界实测值,避免给出超出首尾读数的值
+	ratio = Clamp(ratio, 0, 1)
 	return first.Value + (second.Value-first.Value)*ratio
 }
 func Resample(points []Point, start, end time.Time, size time.Duration) []Point {
